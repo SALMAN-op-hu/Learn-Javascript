@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 30-Day Learning Routine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .info-bar {
+            background: #f8f9ff;
+            padding: 20px 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .info-item {
+            padding: 10px;
+        }
+
+        .info-item .label {
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .info-item .value {
+            font-size: 1.8em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .week {
+            margin-bottom: 40px;
+        }
+
+        .week-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .week-header::before {
+            content: '📅';
+            font-size: 1.5em;
+        }
+
+        .day {
+            background: #f8f9ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .day:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .day-title {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .day-content {
+            color: #333;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+
+        .concept {
+            background: white;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border-left: 3px solid #764ba2;
+            font-weight: 500;
+        }
+
+        .time-badge {
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+
+        .tips {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+
+        .tips h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .tips ul {
+            margin-left: 20px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .tips li {
+            margin-bottom: 8px;
+        }
+
+        .download-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .download-btn:active {
+            transform: scale(0.98);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9ff;
+            color: #666;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 JavaScript Learning Routine</h1>
+            <p>Master JavaScript in 30 Days - 30 Minutes Per Day</p>
+        </div>
+
+        <div class="info-bar">
+            <div class="info-item">
+                <div class="label">Total Duration</div>
+                <div class="value">30 Days</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Daily Practice</div>
+                <div class="value">30 Min</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Days Per Week</div>
+                <div class="value">5 Days</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- WEEK 1 -->
+            <div class="week">
+                <div class="week-header">WEEK 1: JavaScript Fundamentals</div>
+                
+                <div class="day">
+                    <div class="day-title">📌 Day 1: What is JavaScript? <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Understand what JavaScript is and why you need it</div>
+                        <div class="concept">• Set up VS Code and your first HTML file</div>
+                        <div class="concept">• Write your first line: console.log("Hello World")</div>
+                        <div class="concept">• Practice: Create 5 different console.log() statements</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 2: Variables & Data Types <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Learn let, const, and var keywords</div>
+                        <div class="concept">• Understand strings, numbers, booleans</div>
+                        <div class="concept">• Learn typeof operator</div>
+                        <div class="concept">• Practice: Create variables of each type and log them</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 3: Operators <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Arithmetic operators (+, -, *, /, %)</div>
+                        <div class="concept">• Comparison operators (==, ===, !=, >, <)</div>
+                        <div class="concept">• Logical operators (&&, ||, !)</div>
+                        <div class="concept">• Practice: Create math problems and comparisons</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 4: Comments & Best Practices <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Single-line comments (//) and multi-line (/* */)</div>
+                        <div class="concept">• Naming conventions for variables</div>
+                        <div class="concept">• Proper code formatting and readability</div>
+                        <div class="concept">• Practice: Comment your previous code properly</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 5: Review & Mini Project <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Review all Week 1 concepts</div>
+                        <div class="concept">• Mini Project: Create a simple temperature converter</div>
+                        <div class="concept">• Bonus: Try writing the same thing in different ways</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 2 -->
+            <div class="week">
+                <div class="week-header">WEEK 2: Control Flow</div>
+                
+                <div class="day">
+                    <div class="day-title">📌 Day 6: If & Else Statements <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Understand if, else if, else conditions</div>
+                        <div class="concept">• Write simple decision-making code</div>
+                        <div class="concept">• Practice nested if statements</div>
+                        <div class="concept">• Exercise: Age validator program</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 7: Switch Statements <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Learn switch, case, and break keywords</div>
+                        <div class="concept">• Understand when to use switch vs if/else</div>
+                        <div class="concept">• Default case handling</div>
+                        <div class="concept">• Exercise: Day of week program</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 8: For Loops <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Understand loop structure (initialization, condition, update)</div>
+                        <div class="concept">• Write for loops with different patterns</div>
+                        <div class="concept">• Practice nested loops</div>
+                        <div class="concept">• Exercise: Print multiplication tables</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 9: While & Do-While Loops <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Learn while loop and do-while loops</div>
+                        <div class="concept">• Understand break and continue keywords</div>
+                        <div class="concept">• Compare different loop types</div>
+                        <div class="concept">• Exercise: Countdown and user input programs</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 10: Control Flow Project <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Review all control flow concepts</div>
+                        <div class="concept">• Project: Build a simple guessing game</div>
+                        <div class="concept">• Combine if/else with loops</div>
+                        <div class="concept">• Bonus: Add different difficulty levels</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 3 -->
+            <div class="week">
+                <div class="week-header">WEEK 3: Functions</div>
+                
+                <div class="day">
+                    <div class="day-title">📌 Day 11: Function Basics <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Declare functions with function keyword</div>
+                        <div class="concept">• Call and execute functions</div>
+                        <div class="concept">• Understand function syntax and structure</div>
+                        <div class="concept">• Exercise: Create 5 simple functions</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 12: Parameters & Arguments <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Pass parameters to functions</div>
+                        <div class="concept">• Understand default parameters</div>
+                        <div class="concept">• Use multiple parameters</div>
+                        <div class="concept">• Exercise: Create greetings and math functions</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 13: Return Values <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Return values from functions</div>
+                        <div class="concept">• Understand void functions vs value-returning</div>
+                        <div class="concept">• Use returned values in other operations</div>
+                        <div class="concept">• Exercise: Calculator functions</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 14: Arrow Functions & Scope <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Learn modern arrow function syntax (=>)</div>
+                        <div class="concept">• Understand function scope and global scope</div>
+                        <div class="concept">• Learn variable hoisting</div>
+                        <div class="concept">• Exercise: Rewrite functions using arrow syntax</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 15: Functions Project <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Review functions and scope</div>
+                        <div class="concept">• Project: Build a calculator app with functions</div>
+                        <div class="concept">• Use multiple functions together</div>
+                        <div class="concept">• Bonus: Add input validation</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 4 -->
+            <div class="week">
+                <div class="week-header">WEEK 4: Arrays & Objects</div>
+                
+                <div class="day">
+                    <div class="day-title">📌 Day 16: Arrays Introduction <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Create and initialize arrays</div>
+                        <div class="concept">• Access array elements with indices</div>
+                        <div class="concept">• Understand array length property</div>
+                        <div class="concept">• Exercise: Create arrays and access elements</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 17: Array Methods <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Learn push(), pop(), shift(), unshift()</div>
+                        <div class="concept">• Learn join(), slice(), splice()</div>
+                        <div class="concept">• Learn indexOf() and includes()</div>
+                        <div class="concept">• Exercise: Manipulate arrays with methods</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 18: Iterating Arrays <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Use forEach() to loop through arrays</div>
+                        <div class="concept">• Use map() to transform arrays</div>
+                        <div class="concept">• Use filter() to select elements</div>
+                        <div class="concept">• Exercise: Process arrays with modern methods</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 19: Objects Introduction <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Create and initialize objects</div>
+                        <div class="concept">• Access object properties (dot notation & bracket)</div>
+                        <div class="concept">• Add and modify properties</div>
+                        <div class="concept">• Exercise: Create objects for different things</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 20: Data Structures Project <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Review arrays and objects</div>
+                        <div class="concept">• Project: Build a student management system</div>
+                        <div class="concept">• Store and manipulate object data</div>
+                        <div class="concept">• Bonus: Create a contact list app</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 5 -->
+            <div class="week">
+                <div class="week-header">WEEK 5: DOM & Interactivity</div>
+                
+                <div class="day">
+                    <div class="day-title">📌 Day 21: Selecting HTML Elements <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Use getElementById() and querySelector()</div>
+                        <div class="concept">• Use getElementsByClassName() and getElementsByTagName()</div>
+                        <div class="concept">• Understand the difference between methods</div>
+                        <div class="concept">• Exercise: Select various HTML elements</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 22: Changing Content & Styles <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Modify innerHTML and textContent</div>
+                        <div class="concept">• Change CSS properties with .style</div>
+                        <div class="concept">• Add and remove CSS classes</div>
+                        <div class="concept">• Exercise: Dynamic content changes</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 23: Event Listeners <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Understand addEventListener()</div>
+                        <div class="concept">• Handle click, input, and submit events</div>
+                        <div class="concept">• Use event object and event data</div>
+                        <div class="concept">• Exercise: Create interactive buttons</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 24: Form Handling <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Get form input values</div>
+                        <div class="concept">• Validate form data</div>
+                        <div class="concept">• Handle form submission</div>
+                        <div class="concept">• Exercise: Create a simple form validator</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 25: DOM Project <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Review DOM manipulation</div>
+                        <div class="concept">• Project: Build a To-Do List app</div>
+                        <div class="concept">• Add, remove, and toggle tasks</div>
+                        <div class="concept">• Bonus: Add localStorage persistence</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEEK 6 -->
+            <div class="week">
+                <div class="week-header">WEEK 6: ES6 & Advanced Basics</div>
+                
+                <div class="day">
+                    <div class="day-title">📌 Day 26: Modern Syntax <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Template literals with backticks</div>
+                        <div class="concept">• Destructuring arrays and objects</div>
+                        <div class="concept">• Spread operator (...)</div>
+                        <div class="concept">• Exercise: Refactor old code with new syntax</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 27: Async Programming Intro <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Understand setTimeout() and setInterval()</div>
+                        <div class="concept">• Learn about callbacks</div>
+                        <div class="concept">• Introduction to Promises</div>
+                        <div class="concept">• Exercise: Delayed function execution</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 28: Fetching Data <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Understand fetch API basics</div>
+                        <div class="concept">• Make GET requests to APIs</div>
+                        <div class="concept">• Parse JSON responses</div>
+                        <div class="concept">• Exercise: Fetch data from public API</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 29: Debugging & Error Handling <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Use browser Developer Tools for debugging</div>
+                        <div class="concept">• Try/catch error handling</div>
+                        <div class="concept">• Read error messages effectively</div>
+                        <div class="concept">• Exercise: Debug broken code</div>
+                    </div>
+                </div>
+
+                <div class="day">
+                    <div class="day-title">📌 Day 30: Final Project & Review <span class="time-badge">30 min</span></div>
+                    <div class="day-content">
+                        <div class="concept">• Review all 30 days of concepts</div>
+                        <div class="concept">• Final Project: Build a weather app or quiz game</div>
+                        <div class="concept">• Use: functions, arrays, objects, DOM, fetch</div>
+                        <div class="concept">• Celebrate your JavaScript journey! 🎉</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIPS SECTION -->
+            <div class="tips">
+                <h3>💡 Tips for Success</h3>
+                <ul>
+                    <li><strong>Consistency is key:</strong> Practice every day at the same time for best results</li>
+                    <li><strong>Code along:</strong> Don't just watch—type out every example yourself</li>
+                    <li><strong>Use the console:</strong> Test your code in the browser's console frequently</li>
+                    <li><strong>Make mistakes:</strong> Errors are learning opportunities, not failures</li>
+                    <li><strong>Build projects:</strong> Apply concepts to real projects, not just exercises</li>
+                    <li><strong>Take breaks:</strong> If stuck, take a 5-minute break and come back fresh</li>
+                    <li><strong>Join communities:</strong> Follow JavaScript communities online for support</li>
+                    <li><strong>Extend concepts:</strong> Once you learn something, experiment and try variations</li>
+                </ul>
+            </div>
+        </div>
+
+        <button class="download-btn" onclick="downloadPDF()">Made by Salman Hosen</button>
+
+        <div class="footer">
+            <p>Created with 💜 to help you master JavaScript</p>
+            <p>Good luck on your coding journey! Remember: Every expert was once a beginner.</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function downloadPDF() {
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: 10,
+                filename: 'JavaScript_30Day_Learning_Routine.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+            html2pdf().set(opt).save().from(element).save();
+        }
+    </script>
+</body>
+</html>
